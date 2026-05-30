@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite para o Date</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #fdf2f8;
+            --primary: #ec4899;
+            --primary-hover: #db2777;
+            --text-main: #831843;
+            --box-bg: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; /* Evita barra de rolagem quando o botão foge */
+        }
+
+        .container {
+            background-color: var(--box-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin: 10px;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Estilos do Formulário */
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input[type="date"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #fbcfe8;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--text-main);
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+
+        input[type="date"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Grid de Comidas */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .food-option {
+            background-color: #fdf2f8;
+            border: 2px solid #fbcfe8;
+            border-radius: 16px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .food-option span {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .food-option:hover, .food-option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Resumo Final */
+        .summary-box {
+            background-color: #fdf2f8;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+            border: 2px dashed #fbcfe8;
+        }
+
+        .summary-box p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .summary-box strong {
+            color: var(--primary);
+        }
+
+        .emoji-header {
+            font-size: 3rem;
+            margin-bottom: -10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PASSO 1: O Convite -->
+    <div id="step-1" class="container">
+        <div class="emoji-header">💌</div>
+        <h1>Topa um date comigo?</h1>
+        <div style="position: relative; height: 60px;">
+            <button class="btn" onclick="nextStep(1, 2)">Sim 💖</button>
+            <button id="btn-no" class="btn btn-outline">Não 💔</button>
+        </div>
+    </div>
+
+    <!-- PASSO 2: A Surpresa -->
+    <div id="step-2" class="container hidden">
+        <div class="emoji-header">🥳</div>
+        <h1>SÉRIO?? Você disse sim??</h1>
+        <p>ok ok, vamos planejar tudo!</p>
+        <button class="btn" onclick="nextStep(2, 3)">beleza 🎀</button>
+    </div>
+
+    <!-- PASSO 3: Data e Hora -->
+    <div id="step-3" class="container hidden">
+        <div class="emoji-header">📅</div>
+        <h1>Então... quando você tá livre?</h1>
+        
+        <div class="form-group">
+            <label>Escolha o dia:</label>
+            <input type="date" id="date-picker">
+        </div>
+
+        <div class="form-group">
+            <label>Que horas? ⏰</label>
+            <select id="time-picker">
+                <option value="" disabled selected>Selecione um horário</option>
+                <option value="18:00">18:00 - pra ver o pôr do sol</option>
+                <option value="19:00">19:00 - falando sério, essa é a resposta certa</option>
+                <option value="20:00">20:00 - a essa altura já tô com fome</option>
+                <option value="21:00">21:00 - lanchinho da madrugada ou café da manhã?</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="saveDateTime()">perfeito ✨</button>
+    </div>
+
+    <!-- PASSO 4: Comida -->
+    <div id="step-4" class="container hidden">
+        <div class="emoji-header">🤤</div>
+        <h1>Qual a vibe pra comer?</h1>
+        
+        <div class="food-grid">
+            <div class="food-option" onclick="selectFood(this, 'Pizza 🍕')">
+                <span>🍕</span> Pizza
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Sushi 🍣')">
+                <span>🍣</span> Sushi
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Tacos 🌮')">
+                <span>🌮</span> Tacos
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Hambúrguer 🍔')">
+                <span>🍔</span> Hambúrguer
+            </div>
+        </div>
+
+        <button class="btn" onclick="finishPlan()">essa aqui! 🎯</button>
+    </div>
+
+    <!-- PASSO 5: Resumo -->
+    <div id="step-5" class="container hidden">
+        <div class="emoji-header">🎉</div>
+        <h1>Tá marcado!</h1>
+        <p>anotado, vou levar uns lanchinhos por precaução 🤍</p>
+        
+        <div class="summary-box">
+            <p><strong>🗓️ Quando:</strong> <span id="final-date"></span></p>
+            <p><strong>⏰ Horário:</strong> <span id="final-time"></span></p>
+            <p><strong>🍽️ Comida:</strong> <span id="final-food"></span></p>
+        </div>
+
+        <button class="btn" id="copy-btn" onclick="copyToClipboard()">Copiar plano e me mandar 📱</button>
+    </div>
+
+    <script>
+        // Lógica do Botão Fujão
+        const btnNo = document.getElementById('btn-no');
+        
+        const moveButton = () => {
+            const maxX = window.innerWidth - btnNo.offsetWidth;
+            const maxY = window.innerHeight - btnNo.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        };
+
+        // Foge quando o mouse passa por cima (PC) ou quando tenta clicar (Mobile)
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('click', moveButton);
+
+        // Lógica de navegação entre os passos
+        function nextStep(current, next) {
+            document.getElementById(`step-${current}`).classList.add('hidden');
+            document.getElementById(`step-${next}`).classList.remove('hidden');
+        }
+
+        // Variáveis para guardar as escolhas
+        let chosenDate = '';
+        let chosenTime = '';
+        let chosenFood = '';
+
+        // Salvar Data e Hora
+        function saveDateTime() {
+            const dateInput = document.getElementById('date-picker').value;
+            const timeInput = document.getElementById('time-picker').value;
+
+            if (!dateInput || !timeInput) {
+                alert("Por favor, escolha uma data e um horário!");
+                return;
+            }
+
+            // Formata a data para um padrão mais bonito (opcional)
+            const dateObj = new Date(dateInput);
+            // Adiciona o timezone local para evitar bug de dia anterior
+            dateObj.setMinutes(dateObj.getMinutes() + dateObj.getTimezoneOffset());
+            chosenDate = dateObj.toLocaleDateString('pt-BR', { weekday: 'long', month: 'long', day: 'numeric' });
+            
+            chosenTime = document.getElementById('time-picker').options[document.getElementById('time-picker').selectedIndex].text;
+            
+            nextStep(3, 4);
+        }
+
+        // Selecionar Comida
+        function selectFood(element, foodName) {
+            // Remove a classe 'selected' de todos
+            const options = document.querySelectorAll('.food-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Adiciona a classe 'selected' no clicado
+            element.classList.add('selected');
+            chosenFood = foodName;
+        }
+
+        // Finalizar e preencher o resumo
+        function finishPlan() {
+            if (!chosenFood) {
+                alert("Escolha o que vamos comer!");
+                return;
+            }
+
+            document.getElementById('final-date').innerText = chosenDate;
+            document.getElementById('final-time').innerText = chosenTime;
+            document.getElementById('final-food').innerText = chosenFood;
+
+            nextStep(4, 5);
+        }
+
+        // Copiar para a área de transferência
+        function copyToClipboard() {
+            const textToCopy = `Temos um date! 💖\n🗓️ Quando: ${chosenDate}\n⏰ Horário: ${chosenTime}\n🍽️ Comida: ${chosenFood}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = document.getElementById('copy-btn');
+                btn.innerText = "Copiado! ✅";
+                btn.style.backgroundColor = "#16a34a"; // Fica verde
+                
+                setTimeout(() => {
+                    btn.innerText = "Copia o plano e me manda 📱";
+                    btn.style.backgroundColor = "var(--primary)";
+                }, 3000);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                alert("Não foi possível copiar automaticamente. Tire um print!");
+            });
+        }
+    </script>
+</body>
+</html>
