@@ -15,9 +15,9 @@
             --box-bg: #ffffff;
         }
 
-        body {
+      body {
             margin: 0;
-            padding: 0;
+            padding: 40px 20px; /* Adiciona um espaço extra em cima e embaixo */
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
@@ -26,7 +26,9 @@
             align-items: center;
             min-height: 100vh;
             text-align: center;
-            overflow: hidden; /* Evita barra de rolagem quando o botão foge */
+            overflow-x: hidden; /* Bloqueia só a rolagem para os lados se o botão fugir muito */
+            overflow-y: auto;   /* Libera a rolagem para cima e para baixo! */
+            box-sizing: border-box;
         }
 
         .container {
@@ -174,7 +176,7 @@
 </head>
 <body>
 
-    <!-- PASSO 1: O Convite -->
+  
     <div id="step-1" class="container">
         <div class="emoji-header">💌</div>
         <h1>Topa um date comigo?</h1>
@@ -184,15 +186,15 @@
         </div>
     </div>
 
-    <!-- PASSO 2: A Surpresa -->
+
     <div id="step-2" class="container hidden">
         <div class="emoji-header">🥳</div>
-        <h1>SÉRIO?? Você disse sim??</h1>
+        <h1> OBAAAAA </h1>
         <p>ok ok, vamos planejar tudo!</p>
         <button class="btn" onclick="nextStep(2, 3)">beleza 🎀</button>
     </div>
 
-    <!-- PASSO 3: Data e Hora -->
+
     <div id="step-3" class="container hidden">
         <div class="emoji-header">📅</div>
         <h1>Então... quando você tá livre?</h1>
@@ -216,34 +218,50 @@
         <button class="btn" onclick="saveDateTime()">perfeito ✨</button>
     </div>
 
-    <!-- PASSO 4: Comida -->
+
     <div id="step-4" class="container hidden">
         <div class="emoji-header">🤤</div>
         <h1>Qual a vibe pra comer?</h1>
         
         <div class="food-grid">
-            <div class="food-option" onclick="selectFood(this, 'Pizza 🍕')">
-                <span>🍕</span> Pizza
+            <div class="food-option" onclick="selectFood(this, 'Rodízio de risoto 🍚')">
+                <span>🍚</span> Rodízio de risoto
             </div>
-            <div class="food-option" onclick="selectFood(this, 'Sushi 🍣')">
-                <span>🍣</span> Sushi
+            <div class="food-option" onclick="selectFood(this, 'Filé mignon 🥩')">
+                <span>🥩</span> Filé mignon
             </div>
-            <div class="food-option" onclick="selectFood(this, 'Tacos 🌮')">
-                <span>🌮</span> Tacos
+            <div class="food-option" onclick="selectFood(this, 'Ancho no josper + camarão 🥩🍤')">
+                <span>🍤</span> Ancho no josper + camarão
             </div>
-            <div class="food-option" onclick="selectFood(this, 'Hambúrguer 🍔')">
-                <span>🍔</span> Hambúrguer
+            <div class="food-option" onclick="selectFood(this, 'Ancho na brasa 🔥')">
+                <span>🔥</span> Ancho na brasa
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Camarão empanado + risoto de alho 🧄')">
+                <span>🧄</span> Camarão empanado + risoto de alho
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Polvo grelhado 🐙')">
+                <span>🐙</span> Polvo grelhado
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Atum 🐟')">
+                <span>🐟</span> Atum
+            </div>
+            <div class="food-option" onclick="selectFood(this, 'Burger 🍔')">
+                <span>🍔</span> Burger
             </div>
         </div>
+
+        <p style="font-weight: 600; color: var(--primary); margin-bottom: 25px; font-size: 1.2rem;">
+            OBS: Open vinho 🍷😏
+        </p>
 
         <button class="btn" onclick="finishPlan()">essa aqui! 🎯</button>
     </div>
 
-    <!-- PASSO 5: Resumo -->
+ 
     <div id="step-5" class="container hidden">
         <div class="emoji-header">🎉</div>
         <h1>Tá marcado!</h1>
-        <p>anotado, vou levar uns lanchinhos por precaução 🤍</p>
+        <p>anotado, meu bem 🤎</p>
         
         <div class="summary-box">
             <p><strong>🗓️ Quando:</strong> <span id="final-date"></span></p>
@@ -251,7 +269,7 @@
             <p><strong>🍽️ Comida:</strong> <span id="final-food"></span></p>
         </div>
 
-        <button class="btn" id="copy-btn" onclick="copyToClipboard()">Copiar plano e me mandar 📱</button>
+        <button class="btn" id="copy-btn" onclick="copyToClipboard()">Copia o plano e me manda 📱</button>
     </div>
 
     <script>
