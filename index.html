@@ -174,7 +174,7 @@
 </head>
 <body>
 
-    <!-- PASSO 1: O Convite -->
+
     <div id="step-1" class="container">
         <div class="emoji-header">💌</div>
         <h1>Topa um date comigo?</h1>
@@ -184,7 +184,7 @@
         </div>
     </div>
 
-    <!-- PASSO 2: A Surpresa -->
+
     <div id="step-2" class="container hidden">
         <div class="emoji-header">🥳</div>
         <h1>SÉRIO?? Você disse sim??</h1>
@@ -192,7 +192,7 @@
         <button class="btn" onclick="nextStep(2, 3)">beleza 🎀</button>
     </div>
 
-    <!-- PASSO 3: Data e Hora -->
+
     <div id="step-3" class="container hidden">
         <div class="emoji-header">📅</div>
         <h1>Então... quando você tá livre?</h1>
@@ -216,7 +216,7 @@
         <button class="btn" onclick="saveDateTime()">perfeito ✨</button>
     </div>
 
-    <!-- PASSO 4: Comida -->
+
     <div id="step-4" class="container hidden">
         <div class="emoji-header">🤤</div>
         <h1>Qual a vibe pra comer?</h1>
@@ -239,11 +239,11 @@
         <button class="btn" onclick="finishPlan()">essa aqui! 🎯</button>
     </div>
 
-    <!-- PASSO 5: Resumo -->
+
     <div id="step-5" class="container hidden">
         <div class="emoji-header">🎉</div>
         <h1>Tá marcado!</h1>
-        <p>anotado, vou levar uns lanchinhos por precaução 🤍</p>
+        <p>anotado, meu bem 🤍</p>
         
         <div class="summary-box">
             <p><strong>🗓️ Quando:</strong> <span id="final-date"></span></p>
@@ -255,7 +255,7 @@
     </div>
 
     <script>
-        // Lógica do Botão Fujão
+  
         const btnNo = document.getElementById('btn-no');
         
         const moveButton = () => {
@@ -270,22 +270,22 @@
             btnNo.style.top = randomY + 'px';
         };
 
-        // Foge quando o mouse passa por cima (PC) ou quando tenta clicar (Mobile)
+ 
         btnNo.addEventListener('mouseover', moveButton);
         btnNo.addEventListener('click', moveButton);
 
-        // Lógica de navegação entre os passos
+
         function nextStep(current, next) {
             document.getElementById(`step-${current}`).classList.add('hidden');
             document.getElementById(`step-${next}`).classList.remove('hidden');
         }
 
-        // Variáveis para guardar as escolhas
+  
         let chosenDate = '';
         let chosenTime = '';
         let chosenFood = '';
 
-        // Salvar Data e Hora
+
         function saveDateTime() {
             const dateInput = document.getElementById('date-picker').value;
             const timeInput = document.getElementById('time-picker').value;
@@ -295,9 +295,9 @@
                 return;
             }
 
-            // Formata a data para um padrão mais bonito (opcional)
+        
             const dateObj = new Date(dateInput);
-            // Adiciona o timezone local para evitar bug de dia anterior
+            
             dateObj.setMinutes(dateObj.getMinutes() + dateObj.getTimezoneOffset());
             chosenDate = dateObj.toLocaleDateString('pt-BR', { weekday: 'long', month: 'long', day: 'numeric' });
             
